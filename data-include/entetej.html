@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+ <script type="application/ld+json">
+		{
+
+			"@context": "https://schema.org/",
+
+			"@type": "CreativeWorkSeries",
+
+			"name": "Artisan Vitrier",
+
+			"aggregateRating": {
+
+				"@type": "AggregateRating",
+
+				"ratingValue": "9.8",
+
+				"bestRating": "10",
+
+				"ratingCount": "726"
+
+			}
+
+		}
+	</script>
+ 
+
+
+  <style type="text/css">
+    .tete-mobile {
+
+      display: none;
+
+    }
+
+    @media only screen and (max-width: 600px) {
+
+      nav.navbar p,
+      p.ttt {
+
+        display: none;
+
+      }
+
+      .tete-mobile {
+
+        display: block;
+
+      }
+
+    }
+  </style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #f0f4f8; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ════════════════════════════════
+       HEADER WRAPPER
+    ════════════════════════════════ */
+    .vit-header {
+      background: #0a1628;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    /* ────────────────────────────────
+       TOPBAR
+    ──────────────────────────────── */
+    .vit-topbar {
+      background: #0e2d5e;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 7px 0;
+    }
+    .vit-topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .vit-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .vit-topbar-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: rgba(255,255,255,.6);
+      font-weight: 400;
+      letter-spacing: .01em;
+    }
+    .vit-topbar-item i {
+      font-size: 13px;
+      color: #4a9eff;
+    }
+    .vit-avail-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(34,197,94,.25);
+      animation: dotpulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes dotpulse {
+      0%,100% { box-shadow: 0 0 0 2px rgba(34,197,94,.25); }
+      50%      { box-shadow: 0 0 0 5px rgba(34,197,94,.1); }
+    }
+    .vit-topbar-right {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+    }
+    .vit-topbar-right a { transition: color .2s; }
+    .vit-topbar-right a:hover { color: rgba(255,255,255,.8); }
+    .vit-topbar-right .sep { margin: 0 8px; opacity: .35; }
+
+    /* ────────────────────────────────
+       MAIN NAV
+    ──────────────────────────────── */
+    .vit-nav {
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      position: relative;
+    }
+    .vit-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    /* LOGO */
+    .vit-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .vit-logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #1d6fdb 0%, #3a9aff 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .vit-logo-icon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, transparent 60%);
+    }
+    .vit-logo-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      position: relative;
+      z-index: 1;
+    }
+    .vit-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .vit-logo-text strong {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.01em;
+    }
+    .vit-logo-text span {
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255,255,255,.45);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* NAV LINKS */
+    .vit-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      justify-content: center;
+    }
+    .vit-nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,.6);
+      padding: 8px 13px;
+      border-radius: 8px;
+      transition: color .2s, background .2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .vit-nav-link:hover, .vit-nav-link.active {
+      color: #fff;
+      background: rgba(255,255,255,.08);
+    }
+    .vit-nav-link.active {
+      background: rgba(74,158,255,.12);
+    }
+    .vit-nav-link i { font-size: 15px; }
+
+    /* DROPDOWN */
+    .vit-nav-drop {
+      position: relative;
+    }
+    .vit-nav-drop .ti-chevron-down {
+      font-size: 12px;
+      transition: transform .2s;
+    }
+    .vit-nav-drop:hover .ti-chevron-down,
+    .vit-nav-drop.open .ti-chevron-down {
+      transform: rotate(180deg);
+    }
+    .vit-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: #0e2040;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px;
+      padding: 8px;
+      min-width: 210px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s, transform .18s;
+      z-index: 200;
+      box-shadow: 0 20px 48px rgba(0,0,0,.55);
+    }
+    .vit-nav-drop:hover .vit-dropdown,
+    .vit-nav-drop.open .vit-dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* small arrow */
+    .vit-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: #0e2040;
+      border-left: 1px solid rgba(255,255,255,.1);
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .vit-dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: rgba(255,255,255,.65);
+      font-size: 13.5px;
+      transition: background .15s, color .15s;
+    }
+    .vit-dropdown-item:hover {
+      background: rgba(255,255,255,.07);
+      color: #fff;
+    }
+    .vit-dropdown-item i {
+      font-size: 15px;
+      color: #4a9eff;
+      flex-shrink: 0;
+    }
+    .vit-dropdown-divider {
+      height: 1px;
+      background: rgba(255,255,255,.07);
+      margin: 6px 8px;
+    }
+
+    /* NAV ACTIONS */
+    .vit-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .vit-btn-devis {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.8);
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background .2s, border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+    .vit-btn-devis:hover {
+      background: rgba(255,255,255,.11);
+      border-color: rgba(255,255,255,.26);
+      color: #fff;
+    }
+    .vit-btn-devis i { font-size: 15px; }
+
+    .vit-btn-call {
+      background: linear-gradient(135deg, #1558c8 0%, #2878f0 100%);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -.01em;
+      transition: opacity .2s, transform .15s;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(21,88,200,.35);
+    }
+    .vit-btn-call::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.18) 0%, transparent 60%);
+    }
+    .vit-btn-call:hover { opacity: .9; transform: translateY(-1px); }
+    .vit-btn-call i,
+    .vit-btn-call span { position: relative; z-index: 1; }
+    .vit-btn-call i { font-size: 17px; }
+
+    /* BURGER */
+    .vit-burger {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: rgba(255,255,255,.7);
+      transition: background .2s;
+    }
+    .vit-burger:hover { background: rgba(255,255,255,.07); }
+    .vit-burger i { font-size: 20px; display: block; line-height: 1; }
+
+    /* ────────────────────────────────
+       MOBILE MENU
+    ──────────────────────────────── */
+    .vit-mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #0c1e3d;
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 12px 20px 20px;
+      gap: 4px;
+    }
+    .vit-mobile-menu.open { display: flex; }
+    .vit-mobile-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 9px;
+      color: rgba(255,255,255,.7);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: background .15s, color .15s;
+    }
+    .vit-mobile-link:hover, .vit-mobile-link.active {
+      background: rgba(255,255,255,.07);
+      color: #fff;
+    }
+    .vit-mobile-link i { font-size: 17px; color: #4a9eff; flex-shrink: 0; }
+    .vit-mobile-submenu {
+      padding-left: 20px;
+      border-left: 2px solid rgba(74,158,255,.25);
+      margin: 4px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .vit-mobile-submenu a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      color: rgba(255,255,255,.55);
+      font-size: 13.5px;
+      transition: color .15s, background .15s;
+    }
+    .vit-mobile-submenu a:hover { color: #fff; background: rgba(255,255,255,.05); }
+    .vit-mobile-submenu i { font-size: 14px; color: #4a9eff; }
+    .vit-mobile-divider { height: 1px; background: rgba(255,255,255,.07); margin: 8px 0; }
+    .vit-mobile-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #1558c8 0%, #2878f0 100%);
+      color: #fff;
+      padding: 13px;
+      border-radius: 10px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 8px;
+      letter-spacing: -.01em;
+      box-shadow: 0 4px 18px rgba(21,88,200,.35);
+    }
+    .vit-mobile-call i { font-size: 18px; }
+
+    /* ────────────────────────────────
+       HERO BAR
+    ──────────────────────────────── */
+    .vit-hero-bar {
+      background: linear-gradient(90deg, #071a38 0%, #0c2449 50%, #071a38 100%);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 13px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .vit-hero-bar::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 100px;
+      background: radial-gradient(ellipse, rgba(41,120,240,.18), transparent 70%);
+      pointer-events: none;
+    }
+    .vit-hero-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .vit-hero-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .vit-urgence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(34,197,94,.12);
+      border: 1px solid rgba(34,197,94,.28);
+      padding: 5px 13px;
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4ade80;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .vit-urgence-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: dotpulse 2s infinite;
+    }
+    .vit-hero-bar-phrase {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,.78);
+      letter-spacing: -.01em;
+    }
+    .vit-hero-bar-phrase em {
+      font-style: normal;
+      color: #5ab4ff;
+    }
+    .vit-hero-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .vit-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .vit-stat strong {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.02em;
+      line-height: 1;
+    }
+    .vit-stat span {
+      font-size: 11px;
+      color: rgba(255,255,255,.4);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .vit-stat-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255,255,255,.1);
+    }
+
+    /* ════════════════════════════════
+       DEMO PAGE CONTENT (placeholder)
+    ════════════════════════════════ */
+    .demo-content {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 32px;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      color: #1e3a5f;
+    }
+    .demo-content h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .demo-content p { font-size: 15px; color: #6b7e99; line-height: 1.7; }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 960px) {
+      .vit-nav-links  { display: none; }
+      .vit-btn-devis  { display: none; }
+      .vit-burger     { display: block; }
+      .vit-hero-bar-right { display: none; }
+    }
+    @media (max-width: 560px) {
+      .vit-topbar-inner { padding: 0 16px; gap: 8px; }
+      .vit-topbar-left  { gap: 12px; }
+      .vit-topbar-right { display: none; }
+      .vit-nav-inner    { padding: 0 16px; height: 64px; }
+      .vit-hero-bar-inner { padding: 0 16px; gap: 10px; }
+      .vit-hero-bar-phrase { font-size: 13px; }
+      .vit-logo-icon { width: 36px; height: 36px; border-radius: 8px; }
+      .vit-logo-icon svg { width: 18px; height: 18px; }
+      .vit-logo-text strong { font-size: 15px; }
+      .vit-btn-call { font-size: 13px; padding: 9px 14px; }
+    }
+  </style>
+
+
+
+</head>
+
+
+
+<body>
+
+
+<header class="vit-header">
+
+  <!-- TOPBAR -->
+  <div class="vit-topbar">
+    <div class="vit-topbar-inner">
+      <div class="vit-topbar-left">
+        <div class="vit-topbar-item">
+          <div class="vit-avail-dot"></div>
+          <span>Disponible maintenant</span>
+        </div>
+        <div class="vit-topbar-item">
+          <i class="ti ti-clock" aria-hidden="true"></i>
+          <span>24h/24 · 7j/7</span>
+        </div>
+        <div class="vit-topbar-item">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Paris &amp; Île-de-France</span>
+        </div>
+        <div class="vit-topbar-item">
+          <i class="ti ti-shield-check" aria-hidden="true"></i>
+          <span>Agréé assurance</span>
+        </div>
+      </div>
+      <div class="vit-topbar-right">
+        
+        <a href="#garanties">Nos garanties</a>
+        <span class="sep">·</span>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAV -->
+  <nav class="vit-nav" role="navigation" aria-label="Navigation principale">
+    <div class="vit-nav-inner">
+
+      <!-- LOGO -->
+      <a href="/" class="vit-logo" aria-label="Artisan Vitrier Paris — Accueil">
+        <div class="vit-logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1V9z"/>
+            <polyline points="9,22 9,12 15,12 15,22"/>
+          </svg>
+        </div>
+        <div class="vit-logo-text">
+          <strong>Artisan Vitrier</strong>
+          <span>Paris — 75000</span>
+        </div>
+      </a>
+
+      <!-- NAV LINKS (desktop) -->
+      <ul class="vit-nav-links" role="menubar" style="list-style:none;">
+
+        <li role="none">
+          <a href="/" class="vit-nav-link active" role="menuitem">
+            <i class="ti ti-home" aria-hidden="true"></i>
+            Accueil
+          </a>
+        </li>
+
+        <!-- SERVICES dropdown -->
+        <li class="vit-nav-drop" role="none">
+          <a href="#services" class="vit-nav-link" role="menuitem" aria-haspopup="true">
+            <i class="ti ti-layers-difference" aria-hidden="true"></i>
+            Nos services
+            <i class="ti ti-chevron-down" aria-hidden="true"></i>
+          </a>
+          
+        </li>
+
+        
+
+        <li role="none">
+          <a href="#tarifs" class="vit-nav-link" role="menuitem">
+            <i class="ti ti-currency-euro" aria-hidden="true"></i>
+            Tarifs
+          </a>
+        </li>
+
+        <li role="none">
+          <a href="#avis" class="vit-nav-link" role="menuitem">
+            <i class="ti ti-star" aria-hidden="true"></i>
+            Avis clients
+          </a>
+        </li>
+
+      </ul>
+
+      <!-- CTA BUTTONS -->
+      <div class="vit-nav-actions">
+        <a href="/devis.php" class="vit-btn-devis">
+          <i class="ti ti-file-text" aria-hidden="true"></i>
+          Devis gratuit
+        </a>
+        <a href="tel:0188336460" class="vit-btn-call" aria-label="Appeler le 01 88 33 64 60">
+          <i class="ti ti-phone" aria-hidden="true"></i>
+          <span>01 88 33 64 60</span>
+        </a>
+        <button class="vit-burger" id="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i class="ti ti-menu-2" aria-hidden="true"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div class="vit-mobile-menu" id="mobile-menu" role="menu" aria-label="Menu mobile">
+
+      <a href="/" class="vit-mobile-link active" role="menuitem">
+        <i class="ti ti-home" aria-hidden="true"></i>
+        Accueil
+      </a>
+
+      <div class="vit-mobile-link" style="cursor:default;justify-content:space-between;" aria-label="Nos services">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <i class="ti ti-layers-difference" style="font-size:17px;color:#4a9eff;" aria-hidden="true"></i>
+          Nos services
+        </span>
+      </div>
+      
+ 
+
+      <div class="vit-mobile-divider"></div>
+
+      <a href="#tarifs" class="vit-mobile-link" role="menuitem">
+        <i class="ti ti-currency-euro" aria-hidden="true"></i>
+        Tarifs
+      </a>
+      <a href="#avis" class="vit-mobile-link" role="menuitem">
+        <i class="ti ti-star" aria-hidden="true"></i>
+        Avis clients
+      </a>
+      <a href="/devis.php" class="vit-mobile-link" role="menuitem">
+        <i class="ti ti-file-text" aria-hidden="true"></i>
+        Devis gratuit
+      </a>
+
+      <div class="vit-mobile-divider"></div>
+
+      <a href="tel:0188336460" class="vit-mobile-call" aria-label="Appeler le 01 88 33 64 60">
+        <i class="ti ti-phone" aria-hidden="true"></i>
+        01 88 33 64 60
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- HERO BAR -->
+  <div class="vit-hero-bar">
+    <div class="vit-hero-bar-inner">
+      <div class="vit-hero-bar-left">
+        <span class="vit-urgence-badge">Urgence disponible</span>
+        <p class="vit-hero-bar-phrase">
+          Intervention sous <em>30 minutes</em>, vitre cassée réparée dans la journée</br>
+        </p>
+      </div>
+      <div class="vit-hero-bar-right">
+        <div class="vit-stat">
+          <strong>18 ans</strong>
+          <span>d'expérience</span>
+        </div>
+        <div class="vit-stat-divider"></div>
+        <div class="vit-stat">
+          <strong>⭐ 4,9/5</strong>
+          <span>avis clients</span>
+        </div>
+        <div class="vit-stat-divider"></div>
+        <div class="vit-stat">
+          <strong>30 min</strong>
+          <span>délai intervention</span>
+        </div>
+        <div class="vit-stat-divider"></div>
+        <div class="vit-stat">
+          <strong>Agréé</strong>
+          <span>assurance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+  <div class="jumbotron jumbotron-fluid hero-ouSerrurier">
+
+    <div class="container lazy-background visible">
+
+      <div class="row">
+
+        <div class="col-12 headers">
+
+          <span class="pageTitle">Artisan Vitrier</span>
+
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-xl-7 col-lg-12 mr-xl-auto">
+
+          <span class="subtitle"> Franchise <span class="remise pulse">100% </span>offerte<br>
+
+            Nous vous remboursons <br>votre franchise*</span>
+			<span>*demande à faire avant devis</span>
+ 
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <div class="col-xl-4 col-lg-5 col-md-12 call">
+
+          <a class="appel-ouSerrurier os-orange osicon-headset" style="text-decoration: none;"
+            href="tel:+33188336460"><span class="glyphicon glyphicon-headphones"></span> 01 88 33 64 60</a>
+
+          <span class="dispo-ouSerrurier"><span class="glyphicon glyphicon-chevron-right"></span> Vitrier disponible en
+            ligne</span>
+
+        </div>
+
+        <div class="col-xl-1 col-lg-2 d-none d-lg-block cta-link align-center" style="padding-top:15px;">
+
+          <span class="sou-title">Ou</span>
+
+        </div>
+
+        <div class="col-xl-4 mr-xl-auto col-lg-5 col-md-12">
+
+          <a class="rdv-ouSerrurier osicon-calander" style="text-decoration: none;" href="devis.php"><span
+              class="glyphicon glyphicon-check"></span> Devis Gratuit en Ligne</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
