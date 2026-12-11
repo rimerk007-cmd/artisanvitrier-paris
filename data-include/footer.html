@@ -1,0 +1,291 @@
+<footer class="row site-footer">
+
+  <div class="container">
+
+    <div class="row footer-sidebar">
+
+      <div class="col-md-3 widget widget-footer">
+
+        <!--<h4 class="widget-title">ARTISAN VITRIER</h4>-->
+
+        <div class="this-inner">
+
+          <a href="https://artisanvitrier.paris/" class="main-logo"><img src="images/logo-footer.png"
+              alt="Artisan vitrier"></a>
+
+        </div>
+
+        <div class="text-widget">
+
+          
+
+        </div>
+
+
+
+
+      </div>
+
+
+
+
+
+      <div class="col-md-3 widget widget-footer">
+
+        <h3 class="widget-title">Nos services</h3>
+
+        <ul class="menu">
+
+          <li><a href="reparation-double-vitrage.html"><span class="glyphicon glyphicon-chevron-right"></span>
+              Réparation double vitrage</a></li>
+			  <li><a href="deblocage-rideaux-metalliques.html"><span class="glyphicon glyphicon-chevron-right"></span>
+              Déblocage de rideaux métalliques</a></li>
+
+          <li><a href="remplacement-double-vitrage-paris.html"><span class="glyphicon glyphicon-chevron-right"></span>
+              Remplacement double vitrage</a></li>
+
+          <li><a href="pose-fenetre.html"><span class="glyphicon glyphicon-chevron-right"></span>
+              pose Fenetre</a></li>
+
+          <li><a href="miroiterie-paris.html"><span class="glyphicon glyphicon-chevron-right"></span>
+              Miroiterie</a></li>
+			  <li><a href="depannage-vitrerie.html"><span class="glyphicon glyphicon-chevron-right"></span>
+              Dépannage vitrerie</a></li>
+			  <li><a href="volet-roulant.html"><span class="glyphicon glyphicon-chevron-right"></span>
+              volet roulant</a></li>
+
+        </ul>
+
+      </div>
+
+
+
+      <div class="col-md-3 widget widget-footer">
+
+        <h3 class="widget-title">Contactez-nous</h3>
+
+        <div class="text-widget">
+
+          <ul class="menu">
+
+
+            <a href="devis.php" style="border-radius: 0px;font-size: 15px;color: #fff;">
+              <span class=""></span> Devis
+            </a><br>
+            <li> <a href="" style="border-radius: 0px;font-size: 15px;color: #fff;">
+                <span class=""></span> Appelez: 01 88 33 64 60
+              </a></li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3 widget widget-footer">
+        <h3 class="widget-title">Réseaux sociaux</h3>
+
+        <div class="text-widget">
+
+
+
+          <ul class="nav nav-pills footer-social">
+
+            <li><a href="https://x.com/artisan_vitrier" rel="nofollow"><img src="images/icons/TWIT.png"
+                  alt="twitter artian vitrier"></a>
+            </li>
+
+
+
+            <li><a href="https://www.facebook.com/Vitrier-Parisien-137035596895977/" rel="nofollow"><img
+                  src="images/icons/fcb2.png" alt="facebook artisan vitrier"></a></li>
+
+
+
+            
+
+
+            <li><a href="https://www.youtube.com/@Artisan_vitrier" rel="nofollow"><img
+                  src="images/icons/youtube.png" alt="youtube artisan vitrier"></a></li>
+
+
+
+            <li><a href="https://www.pinterest.com/artisan_vitrier/" rel="nofollow"><img
+                  src="images/icons/pinterest.png" alt="pinterest artisan vitrier"></a></li>
+
+ 
+
+
+
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row newsletter-form">
+      <div class="nform-texts">Obtenez en moins de 30 minutes, un Devis en ligne pour l'intervention d'un vitrier.
+      </div>
+      <a href="devis.php" class="btn btn-info" style="border-radius: 0px;">
+        <span class="glyphicon glyphicon-open-file"></span> Devis Gratuit
+      </a>
+    </div>
+
+    <div class="row copyright-row">
+      <div class="col-md-6">
+        Copyright © 2026. Tous droits réservés Urban habitat
+		   <br>
+		   SIRET : 41833350600032 </br>
+		    Adresse : 6 Rue de lanneau 75005 Paris 
+      </div>
+      <div class="col-md-6" style="text-align: right;">
+        <a href="conditions-generales.html">Conditions générales</a> | <a href="mentions-legales.html">Mentions
+          légales</a>
+      </div>
+    </div>
+  </div>
+ 
+ 
+
+
+  <script src="js/jquery-3.6.3.min"></script>
+  <script src="js/bootstrap.min.js"></script>
+
+  <script>
+    //Get the button
+
+    var mybutton = document.getElementById("myBtn");
+
+
+
+    // When the user scrolls down 20px from the top of the document, show the button
+
+    window.onscroll = function () {
+      scrollFunction()
+    };
+
+
+
+    function scrollFunction() {
+
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+
+        mybutton.style.display = "block";
+
+      } else {
+
+        mybutton.style.display = "none";
+
+      }
+
+    }
+
+
+
+    // When the user clicks on the button, scroll to the top of the document
+
+    function topFunction() {
+
+      document.body.scrollTop = 0;
+
+      document.documentElement.scrollTop = 0;
+
+    }
+  </script>
+  <script src="https://kit.fontawesome.com/6611e056d0.js" crossorigin="anonymous"></script>
+
+ 
+
+
+
+  <script>
+    function _(id) {
+      return document.getElementById(id);
+    }
+
+    function submitForm() {
+
+      _("mybtn").disabled = true;
+
+      _("status").innerHTML = 'S\'il vous plaît, attendez...';
+
+      var formdata = new FormData();
+
+      formdata.append("nom", _("nom").value);
+
+      formdata.append("email", _("email").value);
+
+      formdata.append("mobile", _("mobile").value);
+
+      formdata.append("prestation", _("prestation").value);
+
+      formdata.append("message", _("message").value);
+
+      formdata.append("largeur", _("largeur").value);
+
+      formdata.append("hauteur", _("hauteur").value);
+
+      formdata.append("departement", _("departement").value);
+
+      var ajax = new XMLHttpRequest();
+
+      ajax.open("POST", "validdevis.php");
+
+      ajax.onreadystatechange = function () {
+
+        if (ajax.readyState == 4 && ajax.status == 200) {
+
+          if (ajax.responseText == "success") {
+
+            _("my_form").innerHTML = '<div class="alert alert-success text-left" role="alert">Votre demande de devis nous a été transmise, vous serez très prochainement recontacté par un de nos vitriers partenaires.</div>';
+
+          } else {
+
+            _("status").innerHTML = ajax.responseText;
+
+            _("mybtn").disabled = false;
+
+          }
+
+        }
+
+      }
+
+      ajax.send(formdata);
+
+    }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6N899TCSC7"></script>
+
+
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-6N899TCSC7');
+  </script>
+
+ 
+
+ 
+  </script>
+
+
+
+
+
+  <script type="text/javascript" charset="UTF-8"
+    src="//cdn.cookie-script.com/s/48d59682fd24799332ba7fbad40f83e2.js"></script>
+
+ 
+
+
+</footer>
